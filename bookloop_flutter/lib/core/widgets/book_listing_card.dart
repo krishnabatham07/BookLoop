@@ -68,7 +68,7 @@ class BookListingCard extends StatelessWidget {
           children: [
             // Book Cover / Photograph
             Expanded(
-              flex: 11,
+              flex: 9,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -156,9 +156,9 @@ class BookListingCard extends StatelessWidget {
             ),
             // Listing metadata
             Expanded(
-              flex: 10,
+              flex: 11,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+                padding: const EdgeInsets.fromLTRB(9, 7, 9, 7),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -168,16 +168,16 @@ class BookListingCard extends StatelessWidget {
                       rentalRate: rentalRate,
                       originalPrice: originalPrice,
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
                     Text(
                       title,
-                      maxLines: 2,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
-                        height: 1.25,
+                        height: 1.2,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -205,7 +205,7 @@ class BookListingCard extends StatelessWidget {
                       ],
                     ),
                     if (collegeName != null && collegeName!.isNotEmpty) ...[
-                      const SizedBox(height: 5),
+                      const SizedBox(height: 4),
                       CollegeBadge(collegeName: collegeName!, compact: true),
                     ],
                   ],

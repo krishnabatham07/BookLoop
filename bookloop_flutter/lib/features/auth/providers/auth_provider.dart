@@ -1,7 +1,5 @@
 import 'package:bookloop_client/bookloop_client.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/client_provider.dart';
@@ -49,12 +47,12 @@ class AuthNotifier extends StateNotifier<AuthState> {
     _authListener = () {
       refresh();
     };
-    _client.auth.authInfoListenable.addListener(_authListener);
+    _client.sessionManager.authInfoListenable.addListener(_authListener);
     refresh();
   }
 
   Future<void> refresh() async {
-    final authed = _client.auth.isAuthenticated;
+    final authed = _client.sessionManager.isAuthenticated;
     if (!authed) {
       state = const AuthState(
         isLoading: false,
@@ -98,7 +96,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       await _client.auth.logout();
     } catch (_) {}
     try {
-      await _client.auth.signOutDevice();
+      await _client.sessionManager.signOutDevice();
     } catch (_) {}
     state = const AuthState(
       isLoading: false,
@@ -109,7 +107,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
   @override
   void dispose() {
-    _client.auth.authInfoListenable.removeListener(_authListener);
+    _client.sessionManager.authInfoListenable.removeListener(_authListener);
     super.dispose();
   }
 }
