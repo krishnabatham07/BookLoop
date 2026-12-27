@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "bookloop_flutter",
+            "cwd": "${workspaceFolder}/bookloop_flutter",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "bookloop_server",
+            "cwd": "${workspaceFolder}/bookloop_server",
+            "request": "launch",
+            "type": "dart",
+            "preLaunchTask": "docker_compose_up",
+            "program": "bin/main.dart",
+            "env": {
+                "SERVERPOD_PASSWORD_database": "IlnWaxLSLxUHmwqnyqK4Gq8plvxJ_Ahy"
+            },
+            "args": [
+                "--apply-migrations"
+            ]
+        }
+    ],
+    "compounds": [
+        {
+            "name": "bookloop (full stack)",
+            "configurations": [
+                "bookloop_server",
+                "bookloop_flutter"
+            ],
+            "presentation": {
+                "order": 1
+            }
+        }
+    ]
+}

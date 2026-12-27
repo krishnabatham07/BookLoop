@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: bookloop
+      POSTGRES_PASSWORD: "IlnWaxLSLxUHmwqnyqK4Gq8plvxJ_Ahy"
+    volumes:
+      - bookloop_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "lYC3ZRkahUZQezp9z1e4cPxFlddOMQ-6"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: bookloop_test
+      POSTGRES_PASSWORD: "upXVdNFSNM77zexvnLTmQiI_4Ve4pSm7"
+    volumes:
+      - bookloop_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "fI6TC2UIEn6VaFoZwKK17Uk6t7wLAWTF"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  bookloop_data:
+  bookloop_test_data:

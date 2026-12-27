@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: '3.4.14'
+      SERVERPOD_PASSWORD_database: 'upXVdNFSNM77zexvnLTmQiI_4Ve4pSm7'
+      SERVERPOD_PASSWORD_redis: 'fI6TC2UIEn6VaFoZwKK17Uk6t7wLAWTF'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.32.8'
+
+      - name: Start containers
+        working-directory: bookloop_server
+        run: docker compose up --quiet-pull --build -d
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Install Serverpod CLI
+        run: dart pub global activate serverpod_cli $VERSION
+
+      - name: Run Serverpod generator
+        working-directory: bookloop_server
+        run: serverpod generate
+
+      - name: Run tests
+        working-directory: bookloop_server
+        run: dart test
+
+      - name: Stop containers
+        if: always()
+        working-directory: bookloop_server
+        run: docker compose down -v

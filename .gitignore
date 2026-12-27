@@ -1,0 +1,19 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+pubspec_overrides.yaml
+
+# Environment & secrets (never commit)
+.env
+.env.*
+*.jks
+*.keystore
+key.properties
+bookloop_server/config/passwords.yaml
+bookloop_server/config/firebase_service_account_key.json
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.iml
+.idea/
