@@ -1,0 +1,14 @@
+class: Message
+table: message
+fields:
+  conversationId: int, relation(parent=conversation, onDelete=Cascade)
+  senderId: int, relation(parent=user_profile, onDelete=Cascade)
+  messageText: String
+  imageUrl: String?
+  readAt: DateTime?
+  createdAt: DateTime, default=now
+indexes:
+  message_conv_created_idx:
+    fields: conversationId, createdAt
+  message_sender_idx:
+    fields: senderId

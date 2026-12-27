@@ -1,0 +1,10 @@
+class: TransactionDetail
+fields:
+  transaction: BookTransaction
+  listing: Listing
+  book: Book
+  listingImageUrl: String?
+  buyer: UserProfile
+  seller: UserProfile
+  rentalRecord: RentalRecord?
+  hasReviewed: bool

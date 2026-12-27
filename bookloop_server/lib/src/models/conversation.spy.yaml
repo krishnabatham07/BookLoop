@@ -1,0 +1,19 @@
+class: Conversation
+table: conversation
+fields:
+  listingId: int, relation(parent=listing, onDelete=Cascade)
+  buyerId: int, relation(parent=user_profile, onDelete=Cascade)
+  sellerId: int, relation(parent=user_profile, onDelete=Cascade)
+  lastMessageText: String?
+  lastMessageAt: DateTime, default=now
+  createdAt: DateTime, default=now
+indexes:
+  conversation_listing_buyer_unique:
+    fields: listingId, buyerId
+    unique: true
+  conversation_buyer_idx:
+    fields: buyerId
+  conversation_seller_idx:
+    fields: sellerId
+  conversation_last_msg_idx:
+    fields: lastMessageAt

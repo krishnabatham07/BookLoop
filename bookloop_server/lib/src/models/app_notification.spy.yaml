@@ -1,0 +1,15 @@
+class: AppNotification
+table: app_notification
+fields:
+  userId: int, relation(parent=user_profile, onDelete=Cascade)
+  title: String
+  body: String
+  type: String
+  referenceId: int?
+  isRead: bool, default=false
+  createdAt: DateTime, default=now
+indexes:
+  app_notif_user_read_idx:
+    fields: userId, isRead
+  app_notif_created_idx:
+    fields: createdAt

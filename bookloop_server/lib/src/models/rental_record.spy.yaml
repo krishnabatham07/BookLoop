@@ -1,0 +1,18 @@
+class: RentalRecord
+table: rental_record
+fields:
+  transactionId: int, relation(parent=book_transaction, onDelete=Cascade)
+  startDate: DateTime
+  expectedReturnDate: DateTime
+  actualReturnDate: DateTime?
+  depositAmount: double
+  rentalRate: double
+  buyerConfirmedReturn: bool, default=false
+  sellerConfirmedReturn: bool, default=false
+  status: String, default='reserved'
+indexes:
+  rental_record_tx_unique:
+    fields: transactionId
+    unique: true
+  rental_record_status_idx:
+    fields: status

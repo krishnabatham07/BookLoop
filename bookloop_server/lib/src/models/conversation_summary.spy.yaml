@@ -1,0 +1,7 @@
+class: ConversationSummary
+fields:
+  conversation: Conversation
+  listing: Listing
+  listingImageUrl: String?
+  otherUser: UserProfile
+  unreadCount: int

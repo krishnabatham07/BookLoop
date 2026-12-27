@@ -1,0 +1,25 @@
+class: BookTransaction
+table: book_transaction
+fields:
+  listingId: int, relation(parent=listing, onDelete=Restrict)
+  buyerId: int, relation(parent=user_profile, onDelete=Restrict)
+  sellerId: int, relation(parent=user_profile, onDelete=Restrict)
+  offerId: int?, relation(parent=offer, onDelete=SetNull)
+  transactionType: String
+  status: String
+  agreedPrice: double?
+  exchangeNotes: String?
+  meetupLocation: String?
+  buyerConfirmedHandover: bool, default=false
+  sellerConfirmedHandover: bool, default=false
+  createdAt: DateTime, default=now
+  completedAt: DateTime?
+indexes:
+  book_tx_listing_idx:
+    fields: listingId
+  book_tx_buyer_idx:
+    fields: buyerId
+  book_tx_seller_idx:
+    fields: sellerId
+  book_tx_status_idx:
+    fields: status

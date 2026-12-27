@@ -1,0 +1,40 @@
+class: Listing
+table: listing
+fields:
+  sellerId: int, relation(parent=user_profile, onDelete=Cascade)
+  bookId: int, relation(parent=book, onDelete=Restrict)
+  title: String
+  description: String
+  transactionType: String
+  condition: String
+  originalPrice: double?
+  askingPrice: double?
+  isNegotiable: bool, default=true
+  rentalRate: double?
+  rentalDurationDays: int?
+  securityDeposit: double?
+  returnConditions: String?
+  exchangePreferredBooks: String?
+  exchangePreferredCategories: String?
+  exchangeCashAdjustment: double?
+  collegeId: int, relation(parent=college, onDelete=Restrict)
+  branch: String?
+  semester: int?
+  status: String, default='available'
+  isFeatured: bool, default=false
+  viewCount: int, default=0
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  listing_seller_idx:
+    fields: sellerId
+  listing_college_status_idx:
+    fields: collegeId, status
+  listing_tx_type_idx:
+    fields: transactionType
+  listing_created_idx:
+    fields: createdAt
+  listing_book_idx:
+    fields: bookId
+  listing_status_featured_idx:
+    fields: status, isFeatured

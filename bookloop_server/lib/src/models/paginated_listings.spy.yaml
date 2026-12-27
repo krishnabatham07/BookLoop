@@ -1,0 +1,7 @@
+class: PaginatedListings
+fields:
+  items: List<ListingDetail>
+  totalCount: int
+  page: int
+  pageSize: int
+  hasMore: bool

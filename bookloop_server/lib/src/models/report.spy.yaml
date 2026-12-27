@@ -1,0 +1,18 @@
+class: Report
+table: report
+fields:
+  reporterId: int, relation(parent=user_profile, onDelete=Cascade)
+  listingId: int, relation(parent=listing, onDelete=Cascade)
+  reason: String
+  description: String?
+  status: String, default='open'
+  adminNotes: String?
+  createdAt: DateTime, default=now
+  resolvedAt: DateTime?
+indexes:
+  report_status_idx:
+    fields: status
+  report_listing_idx:
+    fields: listingId
+  report_reporter_idx:
+    fields: reporterId

@@ -2,6 +2,9 @@ import 'package:bookloop_client/bookloop_client.dart';
 
 /// Centralized human-readable error parser for Serverpod and network exceptions.
 String formatErrorMessage(Object error) {
+  if (error is BookLoopException) {
+    return error.message;
+  }
   if (error is ServerpodClientException) {
     if (error.statusCode == 401) {
       return 'Please sign in to continue.';

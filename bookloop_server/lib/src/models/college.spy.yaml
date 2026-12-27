@@ -1,0 +1,16 @@
+class: College
+table: college
+fields:
+  name: String
+  city: String
+  emailDomain: String?
+  isActive: bool, default=true
+  createdAt: DateTime, default=now
+indexes:
+  college_name_city_unique:
+    fields: name, city
+    unique: true
+  college_email_domain_idx:
+    fields: emailDomain
+  college_active_idx:
+    fields: isActive

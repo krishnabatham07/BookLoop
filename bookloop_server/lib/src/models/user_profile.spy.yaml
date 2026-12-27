@@ -1,0 +1,29 @@
+class: UserProfile
+table: user_profile
+fields:
+  authUserId: String
+  name: String
+  email: String
+  profileImage: String?
+  collegeId: int?, relation(parent=college, onDelete=SetNull)
+  branch: String?
+  academicYear: String?
+  role: String, default='student'
+  verificationStatus: String, default='unverified'
+  verificationNotes: String?
+  isSuspended: bool, default=false
+  fcmToken: String?
+  notificationsEnabled: bool, default=true
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  user_profile_auth_user_unique:
+    fields: authUserId
+    unique: true
+  user_profile_email_unique:
+    fields: email
+    unique: true
+  user_profile_college_idx:
+    fields: collegeId
+  user_profile_verification_idx:
+    fields: verificationStatus

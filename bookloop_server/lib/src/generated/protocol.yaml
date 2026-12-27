@@ -9,5 +9,89 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+admin:
+  - getPlatformStats:
+  - getPendingVerifications:
+  - setStudentVerification:
+  - getReports:
+  - resolveReport:
+  - removeListingAsAdmin:
+  - setUserSuspension:
+  - upsertCollege:
+auth:
+  - getCurrentUser:
+  - completeOnboarding:
+  - registerFcmToken:
+  - logout:
+chat:
+  - createConversation:
+  - getConversations:
+  - getMessages:
+  - sendMessage:
+  - markMessagesRead:
+  - watchConversation:
+college:
+  - getColleges:
+  - searchColleges:
+  - getCollegeDetails:
+favourite:
+  - addFavourite:
+  - removeFavourite:
+  - isFavourite:
+  - getMyFavourites:
+health:
+  - check:
+listing:
+  - createListing:
+  - updateListing:
+  - deleteListing:
+  - getListingById:
+  - getListings:
+  - getFeaturedListings:
+  - getRecommendedListings:
+  - getMyListings:
+  - updateListingStatus:
+notification:
+  - getNotifications:
+  - markNotificationRead:
+  - markAllRead:
+  - getUnreadCount:
+offer:
+  - createOffer:
+  - respondToOffer:
+  - getOffers:
+  - getOffersForListing:
+profile:
+  - getProfile:
+  - getSellerProfile:
+  - updateProfile:
+  - updateProfileImage:
+  - verifyStudent:
+rental:
+  - requestRental:
+  - confirmRental:
+  - confirmReturn:
+  - getRentalRecords:
+report:
+  - reportListing:
+  - getMyReports:
+review:
+  - createReview:
+  - getReviews:
+search:
+  - searchBooks:
+  - getSuggestions:
+  - getFilters:
+  - getListingsByCategory:
+transaction:
+  - createTransaction:
+  - updateTransactionStatus:
+  - confirmHandover:
+  - getMyTransactions:
+  - getTransactionById:
+upload:
+  - getUploadDescription:
+  - verifyUpload:
+  - deleteUploadedFile:
 greeting:
   - hello:

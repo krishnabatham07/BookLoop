@@ -1,0 +1,23 @@
+class: Offer
+table: offer
+fields:
+  listingId: int, relation(parent=listing, onDelete=Cascade)
+  buyerId: int, relation(parent=user_profile, onDelete=Cascade)
+  sellerId: int, relation(parent=user_profile, onDelete=Cascade)
+  proposedPrice: double?
+  offerType: String
+  proposedExchangeBook: String?
+  rentalDays: int?
+  message: String?
+  status: String, default='pending'
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  offer_listing_idx:
+    fields: listingId
+  offer_buyer_idx:
+    fields: buyerId
+  offer_seller_idx:
+    fields: sellerId
+  offer_status_idx:
+    fields: status

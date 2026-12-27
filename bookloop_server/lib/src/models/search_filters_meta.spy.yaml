@@ -1,0 +1,9 @@
+class: SearchFiltersMeta
+fields:
+  categories: List<String>
+  branches: List<String>
+  semesters: List<int>
+  conditions: List<String>
+  transactionTypes: List<String>
+  minPrice: double
+  maxPrice: double

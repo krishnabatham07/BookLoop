@@ -1,0 +1,12 @@
+class: Favourite
+table: favourite
+fields:
+  userId: int, relation(parent=user_profile, onDelete=Cascade)
+  listingId: int, relation(parent=listing, onDelete=Cascade)
+  createdAt: DateTime, default=now
+indexes:
+  favourite_user_listing_unique:
+    fields: userId, listingId
+    unique: true
+  favourite_user_idx:
+    fields: userId

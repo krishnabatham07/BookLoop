@@ -1,0 +1,10 @@
+class: ListingDetail
+fields:
+  listing: Listing
+  book: Book
+  images: List<ListingImage>
+  seller: UserProfile
+  college: College
+  isFavourite: bool
+  sellerAverageRating: double
+  sellerReviewCount: int

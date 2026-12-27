@@ -1,0 +1,9 @@
+class: SellerProfileSummary
+fields:
+  profile: UserProfile
+  college: College?
+  averageRating: double
+  reviewCount: int
+  activeListingsCount: int
+  completedDealsCount: int
+  listings: List<ListingDetail>

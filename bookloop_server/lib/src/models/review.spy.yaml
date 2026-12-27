@@ -1,0 +1,15 @@
+class: Review
+table: review
+fields:
+  transactionId: int, relation(parent=book_transaction, onDelete=Cascade)
+  reviewerId: int, relation(parent=user_profile, onDelete=Cascade)
+  reviewedUserId: int, relation(parent=user_profile, onDelete=Cascade)
+  rating: int
+  comment: String?
+  createdAt: DateTime, default=now
+indexes:
+  review_tx_reviewer_unique:
+    fields: transactionId, reviewerId
+    unique: true
+  review_reviewed_user_idx:
+    fields: reviewedUserId

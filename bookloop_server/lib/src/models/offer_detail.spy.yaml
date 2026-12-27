@@ -1,0 +1,7 @@
+class: OfferDetail
+fields:
+  offer: Offer
+  listing: Listing
+  listingImageUrl: String?
+  buyer: UserProfile
+  seller: UserProfile

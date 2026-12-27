@@ -1,0 +1,6 @@
+class: HealthStatus
+fields:
+  status: String
+  databaseConnected: bool
+  serverTime: DateTime
+  version: String

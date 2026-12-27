@@ -1,0 +1,26 @@
+class: ListingInput
+fields:
+  title: String
+  author: String
+  isbn: String?
+  edition: String?
+  category: String
+  subject: String?
+  description: String
+  transactionType: String
+  condition: String
+  originalPrice: double?
+  askingPrice: double?
+  isNegotiable: bool
+  rentalRate: double?
+  rentalDurationDays: int?
+  securityDeposit: double?
+  returnConditions: String?
+  exchangePreferredBooks: String?
+  exchangePreferredCategories: String?
+  exchangeCashAdjustment: double?
+  collegeId: int
+  branch: String?
+  semester: int?
+  imageUrls: List<String>
+  storagePaths: List<String>

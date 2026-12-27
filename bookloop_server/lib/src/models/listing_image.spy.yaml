@@ -1,0 +1,10 @@
+class: ListingImage
+table: listing_image
+fields:
+  listingId: int, relation(parent=listing, onDelete=Cascade)
+  imageUrl: String
+  storagePath: String?
+  displayOrder: int, default=0
+indexes:
+  listing_image_order_idx:
+    fields: listingId, displayOrder

@@ -5,3 +5,4 @@
 ### the conflict by removing and recreating the conflicting migration.
 
 20261227052359474
+20261227053229799-bookloop-schema

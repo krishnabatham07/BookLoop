@@ -1,0 +1,18 @@
+class: Book
+table: book
+fields:
+  title: String
+  author: String
+  isbn: String?
+  edition: String?
+  category: String
+  subject: String?
+indexes:
+  book_title_idx:
+    fields: title
+  book_author_idx:
+    fields: author
+  book_isbn_idx:
+    fields: isbn
+  book_category_idx:
+    fields: category

@@ -1,0 +1,10 @@
+class: AdminStats
+fields:
+  totalUsers: int
+  verifiedUsers: int
+  pendingVerifications: int
+  totalListings: int
+  activeListings: int
+  openReports: int
+  completedTransactions: int
+  activeColleges: int

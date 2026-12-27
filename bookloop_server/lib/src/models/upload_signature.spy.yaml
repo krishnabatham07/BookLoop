@@ -1,0 +1,5 @@
+class: UploadSignature
+fields:
+  storagePath: String
+  uploadDescription: String
+  publicUrl: String?

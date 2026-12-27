@@ -1,0 +1,4 @@
+exception: BookLoopException
+fields:
+  message: String
+  code: String
